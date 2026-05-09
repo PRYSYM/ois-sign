@@ -1,0 +1,15 @@
+{
+  "name": "06-offline-inline-key",
+  "description": "Self-contained block: SPKI inline so a fresh verifier with no internet can verify.",
+  "input": {
+    "content": "Self-contained verifiable post.",
+    "format": "text",
+    "scope": "content",
+    "signed_at": "2026-05-05T12:34:56Z",
+    "inline_public_key": true
+  },
+  "expected": {
+    "canonical": "Self-contained verifiable post.",
+    "verify_state": "VERIFIED_OFFLINE"
+  }
+}

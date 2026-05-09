@@ -1,0 +1,14 @@
+{
+  "name": "03-comment-thread",
+  "description": "Nested signed content (a comment that itself contains a signature block from another author).",
+  "input": {
+    "content": "Quoting another signed post:\n\n> The original claim.\n>\n> ---ois-signature-v1\n> symbol-id: a-b-c\n> alias: x-y-z\n> key-id: 0123456789abcdef\n> scope: content\n> content-hash: sha256-AAAA\n> signed-at: 2025-01-01T00:00:00Z\n> signature: deadbeef\n> ---\n\nMy reply: this is my own commentary.",
+    "format": "markdown",
+    "scope": "content",
+    "signed_at": "2026-05-05T12:34:56Z"
+  },
+  "expected": {
+    "canonical": "Quoting another signed post:\n\n> The original claim.\n>\n> ---ois-signature-v1\n> symbol-id: a-b-c\n> alias: x-y-z\n> key-id: 0123456789abcdef\n> scope: content\n> content-hash: sha256-AAAA\n> signed-at: 2025-01-01T00:00:00Z\n> signature: deadbeef\n> ---\n\nMy reply: this is my own commentary.",
+    "verify_state": "VERIFIED_OFFLINE"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "ois-sign-astro-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && npm run sign-all",
+    "preview": "astro preview",
+    "sign-all": "node scripts/sign-all.mjs"
+  },
+  "dependencies": {
+    "astro": "^4.0.0",
+    "@ois/sign-core": "0.1.0"
+  }
+}

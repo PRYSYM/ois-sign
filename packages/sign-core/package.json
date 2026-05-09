@@ -1,0 +1,47 @@
+{
+  "name": "@ois/sign-core",
+  "version": "0.1.0",
+  "description": "Sign and verify web content with an OIS hardware-backed identity. Browser + Node.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./derive": "./src/derive.js",
+    "./canonicalize": "./src/canonicalize.js",
+    "./sign": "./src/sign.js",
+    "./verify": "./src/verify.js",
+    "./block": "./src/block.js"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:vectors": "node tests/run-vectors.mjs"
+  },
+  "keywords": [
+    "ois",
+    "webauthn",
+    "passkey",
+    "signature",
+    "content-provenance",
+    "decentralized-identity",
+    "ecdsa",
+    "p256"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PRYSYM/ois-sign.git",
+    "directory": "packages/sign-core"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

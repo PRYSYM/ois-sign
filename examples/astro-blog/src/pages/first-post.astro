@@ -1,0 +1,15 @@
+---
+import Post from "../layouts/Post.astro";
+---
+<Post title="My first signed post" date="2026-05-05">
+  <p>
+    This is the first post on the signed blog. After <code>npm run build</code>,
+    the static HTML is post-processed by <code>scripts/sign-all.mjs</code>
+    which appends an &lt;oisig&gt; block to each &lt;article&gt;. Readers
+    using the OIS Signed Web extension see a badge appear.
+  </p>
+  <p>
+    The signing key lives in <code>./signing-key.pem</code> (gitignored). The
+    same key produces the same three-symbol byline forever.
+  </p>
+</Post>

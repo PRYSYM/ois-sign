@@ -1,0 +1,14 @@
+{
+  "name": "04-replay-attack",
+  "description": "A signature lifted from one document and pasted onto a different one. Content hash mismatch must result in INVALID.",
+  "input": {
+    "content": "Different content than what was signed.",
+    "format": "text",
+    "scope": "content",
+    "signed_at": "2026-05-05T12:34:56Z"
+  },
+  "expected": {
+    "verify_state": "INVALID",
+    "expected_reason_match": "content hash"
+  }
+}

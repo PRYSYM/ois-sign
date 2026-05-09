@@ -1,0 +1,14 @@
+{
+  "name": "02-markdown-post",
+  "description": "Markdown post with mixed line endings + extra whitespace. Canonical form is LF-only with collapsed whitespace.",
+  "input": {
+    "content": "# Hello\r\n\r\n  World    of   signed   content.  \r\n",
+    "format": "markdown",
+    "scope": "content",
+    "signed_at": "2026-05-05T12:34:56Z"
+  },
+  "expected": {
+    "canonical": "# Hello\n\nWorld of signed content.",
+    "verify_state": "VERIFIED_OFFLINE"
+  }
+}

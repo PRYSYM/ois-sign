@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OIS Signed Web — sign your posts with a fingerprint</title>
+  <meta name="description" content="Cryptographic byline for the open web. Hardware-backed passkey signs your posts; a 3-symbol identity proves you wrote them. No accounts, no KYC." />
+  <style>
+    :root {
+      --fg: #1a1a1a;
+      --muted: #555;
+      --bg: #fdfcf9;
+      --accent: #105c66;
+      --warn: #a87600;
+      --bad: #b80016;
+      --good: #0a7d2c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+    }
+    header {
+      max-width: 880px; margin: 60px auto 40px; padding: 0 24px; text-align: center;
+    }
+    header .badge {
+      display: inline-block; font-size: 13px; padding: 4px 10px;
+      background: rgba(0,0,0,0.06); border-radius: 999px; color: #555;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.5px; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .lede { font-size: 19px; color: var(--muted); margin: 0 auto 24px; max-width: 640px; }
+    .cta a {
+      display: inline-block; margin: 4px;
+      padding: 10px 18px; border-radius: 8px;
+      text-decoration: none; font-weight: 500;
+    }
+    .cta a.primary { background: var(--accent); color: white; }
+    .cta a.secondary { background: rgba(0,0,0,0.06); color: var(--fg); }
+    section { max-width: 880px; margin: 60px auto; padding: 0 24px; }
+    h2 { font-size: 26px; margin: 0 0 16px; }
+    .grid {
+      display: grid; gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .card {
+      background: white; border: 1px solid #ececec;
+      padding: 18px 20px; border-radius: 10px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: rgba(0,0,0,0.04); font-weight: 600; }
+    tr + tr td { border-top: 1px solid #eee; }
+    code, pre { font-family: "SFMono-Regular", Consolas, monospace; }
+    pre { background: #fbfbfd; border: 1px solid #ececec; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13.5px; }
+    .demo {
+      background: white; border: 1px solid #ececec; border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .demo .symbol {
+      font-size: 28px; letter-spacing: 4px;
+    }
+    footer {
+      max-width: 880px; margin: 60px auto 40px; padding: 0 24px;
+      color: var(--muted); font-size: 14px; text-align: center;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="badge">OIS-SIGN-v1 · spec draft</span>
+  <h1>Sign your posts with a <em>fingerprint</em>.</h1>
+  <p class="lede">
+    A free, hardware-backed, pseudonymous byline for the open web. Three
+    Unicode symbols become your identity — readers verify cryptographically,
+    no account required.
+  </p>
+  <div class="cta">
+    <a class="primary" href="https://github.com/PRYSYM/ois-sign">Source on GitHub</a>
+    <a class="secondary" href="../specs/signature-block.md">Spec</a>
+    <a class="secondary" href="../examples/static-html/index.html">Live demo</a>
+  </div>
+</header>
+
+<section>
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>1 · Passkey</h3>
+      <p>Your browser already has a hardware-backed P-256 key. We use it.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Symbol-id</h3>
+      <p>SHA-256(public key) → three symbols from a 5,390-emoji pool. <code>⚙-🌊-🔥</code>.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Sign</h3>
+      <p>Canonicalize → hash → sign. A hidden <code>&lt;oisig&gt;</code> block goes at the end.</p>
+    </div>
+    <div class="card">
+      <h3>4 · Verify</h3>
+      <p>Browser extension recomputes the hash, fetches the key (or uses inline), checks ECDSA.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What this is not</h2>
+  <table>
+    <thead>
+      <tr><th>Solution</th><th>Gap that OIS Sign fills</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>C2PA / Content Credentials</td><td>Publisher-tier (Adobe, NYT). Requires CA-issued cert. Not for individuals.</td></tr>
+      <tr><td>Sigstore / Cosign</td><td>Code artifacts. Requires OIDC login (Google/GitHub).</td></tr>
+      <tr><td>ENS / Web3 names</td><td>Costs gas. Wallet-bound, not hardware-bound.</td></tr>
+      <tr><td>Worldcoin / orb scans</td><td>Centralized issuer; biometric.</td></tr>
+      <tr><td>Platform "verified" badges</td><td>Per-platform, paid, KYC.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Quick demo</h2>
+  <div class="demo">
+    <div class="symbol">⚙-🌊-🔥</div>
+    <p>
+      That's a sample byline. Install the
+      <a href="https://github.com/PRYSYM/ois-sign/tree/main/packages/extension">browser extension</a>
+      and visit <a href="../examples/static-html/index.html">the static demo</a> — click "Sign this article",
+      then "Verify the signature".
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>For developers</h2>
+<pre><code>// Sign with a P-256 key in Node:
+import { signPayload } from "@ois/sign-core";
+
+const { html } = await signPayload({
+  content,
+  scope: "content",
+  signer,             // { sign: async (bytes) => ({ signature, publicKeySpki }) }
+  inlinePublicKey: true,
+});
+// → &lt;oisig data-symbol-id="⚙-🌊-🔥" ... hidden&gt;&lt;/oisig&gt;
+
+// Verify in any browser:
+import { verifySignature } from "@ois/sign-core";
+const r = await verifySignature({ content, sig, format: "html" });
+// → { state: "VERIFIED_OFFLINE" | "VERIFIED_ONLINE" | "INVALID" | "UNVERIFIED" }
+</code></pre>
+</section>
+
+<footer>
+  Open spec, MIT-licensed, no central authority. Part of the
+  <a href="https://github.com/PRYSYM/open-identity-symbols">Open Identity Symbols</a> ecosystem.
+</footer>
+
+</body>
+</html>

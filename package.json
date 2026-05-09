@@ -1,0 +1,20 @@
+{
+  "name": "ois-sign-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Sign your web content with an OIS hardware-backed identity. Verify offline.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/sign-core",
+    "packages/markdown-cli"
+  ],
+  "scripts": {
+    "test": "npm test --workspace=@ois/sign-core",
+    "test:vectors": "node packages/sign-core/tests/run-vectors.mjs",
+    "build:ext": "node packages/extension/build.mjs",
+    "fmt": "prettier --write \"**/*.{js,mjs,json,md,html,css}\""
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0"
+  }
+}

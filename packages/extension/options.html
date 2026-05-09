@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OIS Signed Web — Settings</title>
+  <style>
+    body {
+      max-width: 640px; margin: 32px auto; padding: 0 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      color: #222;
+    }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    p.lede { color: #666; margin-top: 0; }
+    label { font-size: 13px; color: #444; display: block; margin-top: 16px; }
+    textarea {
+      width: 100%; min-height: 140px;
+      font-family: "SFMono-Regular", "Consolas", monospace;
+      font-size: 13px; padding: 10px;
+      border: 1px solid #ccc; border-radius: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      background: #111; color: white; border: 0;
+      padding: 8px 14px; border-radius: 6px; cursor: pointer;
+      font: inherit; margin-top: 10px;
+    }
+    .note { color: #666; font-size: 12px; line-height: 1.5; }
+    .saved { color: #0a7d2c; font-size: 13px; margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <h1>OIS Signed Web</h1>
+  <p class="lede">Configure which discovery servers your browser trusts.</p>
+
+  <label for="allowlist">Trusted discovery servers (one URL per line)</label>
+  <textarea id="allowlist" placeholder="https://ois-discovery.kathirpsmy.workers.dev"></textarea>
+  <button id="save">Save</button>
+  <span class="saved" id="saved" hidden>Saved.</span>
+
+  <p class="note" style="margin-top: 24px;">
+    A signed page can declare a <code>discovery</code> URL, and the extension
+    will fetch the public key from that server only if the URL is on this list.
+    If you remove the default, signatures published only on PRYSYM's worker
+    will fall back to <em>UNVERIFIED</em> unless they include an inline key.
+  </p>
+
+  <script src="options.js"></script>
+</body>
+</html>

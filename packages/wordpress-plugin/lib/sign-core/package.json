@@ -1,0 +1,5 @@
+{
+  "name": "ois-sign-core-runtime",
+  "private": true,
+  "type": "module"
+}

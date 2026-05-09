@@ -1,0 +1,63 @@
+:host { all: initial; }
+* { box-sizing: border-box; }
+
+.ois-modal-root {
+  position: fixed; inset: 0; z-index: 2147483647;
+  display: flex; align-items: center; justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+.ois-modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(2px);
+}
+.ois-modal {
+  position: relative;
+  background: #fff;
+  color: #222;
+  width: min(420px, calc(100vw - 32px));
+  padding: 28px 26px 22px;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+.ois-modal-close {
+  position: absolute; top: 8px; right: 10px;
+  background: transparent; border: 0; font-size: 22px; cursor: pointer;
+  color: #888;
+}
+.ois-modal-symbol-wrap { text-align: center; }
+.ois-modal-symbol {
+  font-size: 38px; letter-spacing: 4px; margin-bottom: 4px;
+}
+.ois-modal-alias {
+  color: #666; font-size: 13px;
+}
+.ois-modal-state {
+  margin: 16px 0 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+.ois-state-VERIFIED_ONLINE  { color: #0a7d2c; }
+.ois-state-VERIFIED_OFFLINE { color: #a87600; }
+.ois-state-UNVERIFIED       { color: #555; }
+.ois-state-INVALID          { color: #b80016; }
+
+.ois-modal-reason {
+  text-align: center; color: #b80016; font-size: 12px; min-height: 1em;
+}
+.ois-modal-grid {
+  display: grid; grid-template-columns: 100px 1fr;
+  gap: 6px 12px; margin: 14px 0; font-size: 12px;
+}
+.ois-modal-grid dt { color: #888; }
+.ois-modal-grid dd {
+  margin: 0;
+  word-break: break-all;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11.5px;
+}
+.ois-modal-foot {
+  font-size: 12px; color: #666; margin: 6px 0 0;
+}

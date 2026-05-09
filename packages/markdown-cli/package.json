@@ -1,0 +1,14 @@
+{
+  "name": "@ois/sign-cli",
+  "version": "0.1.0",
+  "description": "Sign and verify Markdown / HTML / text files from the command line.",
+  "type": "module",
+  "bin": {
+    "ois-sign": "./bin/ois-sign.mjs"
+  },
+  "files": ["bin/", "lib/", "README.md"],
+  "dependencies": {
+    "@ois/sign-core": "0.1.0"
+  },
+  "license": "MIT"
+}

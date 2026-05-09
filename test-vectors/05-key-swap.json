@@ -1,0 +1,14 @@
+{
+  "name": "05-key-swap",
+  "description": "An adversary substitutes a different SPKI for the same claimed symbol_id. Re-derivation must fail.",
+  "input": {
+    "content": "x",
+    "format": "text",
+    "scope": "content",
+    "signed_at": "2026-05-05T12:34:56Z"
+  },
+  "expected": {
+    "verify_state": "INVALID",
+    "expected_reason_match": "symbol-id|key-id"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "OIS Signed Web",
+  "short_name": "OIS Sign",
+  "version": "0.1.0",
+  "description": "Verify hardware-backed signatures on web content. See who really wrote it.",
+  "author": "PRYSYM",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OIS Signed Web",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/sign-core/*",
+        "lib/sign-core/data/*",
+        "verify-modal.html",
+        "verify-modal.css",
+        "icons/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

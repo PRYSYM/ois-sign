@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OIS Signed Web</title>
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 14px 16px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+      color: #222;
+      background: #fff;
+    }
+    h1 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+    .row { display: flex; justify-content: space-between; padding: 6px 0; }
+    .row .label { color: #666; }
+    .row .value { font-variant-numeric: tabular-nums; }
+    button {
+      background: #111; color: white; border: 0;
+      padding: 8px 12px; border-radius: 6px; cursor: pointer;
+      font: inherit; width: 100%; margin-top: 10px;
+    }
+    button.secondary { background: #eee; color: #111; }
+    button:hover { opacity: .92; }
+    .note { color: #666; font-size: 12px; margin-top: 10px; line-height: 1.4; }
+    a { color: #2255aa; }
+  </style>
+</head>
+<body>
+  <h1>OIS Signed Web</h1>
+  <div class="row"><span class="label">Cached keys</span><span class="value" id="cache-count">…</span></div>
+  <div class="row"><span class="label">Trusted servers</span><span class="value" id="allowlist-count">…</span></div>
+  <button id="open-options">Settings</button>
+  <button id="clear-cache" class="secondary">Clear key cache</button>
+  <p class="note">
+    Pages are scanned automatically. A badge appears next to signed content.
+    See <a href="https://github.com/PRYSYM/ois-sign" target="_blank" rel="noopener">docs</a>.
+  </p>
+  <script src="popup.js"></script>
+</body>
+</html>

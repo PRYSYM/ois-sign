@@ -1,0 +1,14 @@
+{
+  "name": "01-html-post",
+  "description": "Plain HTML article. Decorative attrs must be stripped before hashing.",
+  "input": {
+    "content": "<article class=\"prose\"><h1 id=\"t\">Title</h1><p style=\"color:red\">Hello world.</p></article>",
+    "format": "html",
+    "scope": "content",
+    "signed_at": "2026-05-05T12:34:56Z"
+  },
+  "expected": {
+    "canonical": "<article><h1>Title</h1><p>Hello world.</p></article>",
+    "verify_state": "VERIFIED_OFFLINE"
+  }
+}
